@@ -1,43 +1,7 @@
-# agbayani_mobprog
+### Laboratory Discussion
 
-A new Flutter project.
+1.  I integrated the Image widget into `newsfeed_card.dart` by using `Image.asset()` to display images from the project's assets folder. To make it dynamic, I added a boolean variable called `hasImage` and a nullable `imagePath` parameter. These determine whether a post should display an image or not. If `hasImage` is true and an image path is provided, the image will be displayed using `Image.asset()` with `BoxFit.cover` to properly fit the available space. If no image is provided, a placeholder widget will be displayed instead. I also used conditional statements to control what appears depending on the values passed to each post. This allows each newsfeed card to have its own image or remain text-only without needing a separate layout for each one.
 
-## Laboratory Discussion
+2.  Discuss how you manage to do the posts and the notification efficiently. Also, how you’ve accomplished the enhancement states the challenges and how you address them.
 
-
-# Flutter Installation and Configuration Reflection
-
-### 1. What challenges did you encounter while installing or configuring Flutter?
-
-One of the challenges I encountered while installing Flutter was finding the correct directory and determining where to properly install the Flutter SDK. I also had some difficulty navigating the setup process because I was unsure which options to select and which steps to follow. I had to be careful with the file paths and configurations to make sure everything was properly set up.
-
-### 2. Did you encounter any errors when running `flutter doctor`?
-
-Yes, the error I encountered during the initial verification was in the Network Resources section, which displayed an error indicating a problem accessing some required network resources.
-
-### 3. How did you resolve installation, dependency, SDK, or device-related issues?
-
-I searched for solutions and followed online troubleshooting guides to identify and resolve the issues.
-
-### 4. What did you learn about configuring a Flutter development environment?
-
-I learned that configuring a Flutter development environment requires the correct file paths, proper SDK installation, and compatible development tools. I also realized that every component must be properly configured for Flutter to work as expected. Running the `flutter doctor` command is also helpful because it identifies missing requirements and possible issues that need to be addressed before developing an application.
-
-### 5. What practices will you follow to make future Flutter development easier?
-
-I will keep my project files organized, double-check configurations, regularly use `flutter doctor`, and refer to official documentation when troubleshooting.
-
-
-## Getting Started
-
-This project is a starting point for a Flutter application.
-
-A few resources to get you started if this is your first Flutter project:
-
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+I managed the posts and notifications by creating multiple blocks of code and using copy-paste to make the process faster and more efficient, instead of writing each post and notification individually. For the posts, I added 10 NewsFeedCard widgets, while for the notifications, I used a list containing 20 entries to display them efficiently. One of the challenges I encountered was making the notification icon work because clicking it would return to the home page. I addressed this by checking my PageView and realizing that I had only added the News Feed screen, so I added the Notification Screen as another child and synchronized it with the bottom navigation bar. Through this, I was able to complete the enhancements while keeping the existing layout and design of the application.
