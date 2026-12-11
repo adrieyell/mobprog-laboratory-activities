@@ -1,10 +1,11 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import '../constants.dart';
 import 'custom_text.dart';
 
-class Notification extends StatelessWidget {
-  const Notification({
+class CustomInfo extends StatelessWidget {
+  const CustomInfo({
     super.key,
     required this.name,
     required this.post,
@@ -18,6 +19,7 @@ class Notification extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
+      color: FB_SURFACE,
       padding: EdgeInsets.symmetric(
         horizontal: 15.w,
         vertical: 12.h,
@@ -28,7 +30,7 @@ class Notification extends StatelessWidget {
           Icon(
             Icons.person,
             size: 45.sp,
-            color: Colors.black,
+            color: FB_TEXT,
           ),
           SizedBox(width: 10.w),
 
@@ -39,18 +41,18 @@ class Notification extends StatelessWidget {
                 CustomText(
                   text: name,
                   fontSize: 16.sp,
-                  color: Colors.black,
+                  color: FB_TEXT,
                   fontWeight: FontWeight.w800,
                 ),
                 CustomText(
                   text: 'Posted: $post',
                   fontSize: 12.sp,
-                  color: Colors.black,
+                  color: FB_TEXT,
                 ),
                 CustomText(
                   text: description,
                   fontSize: 11.sp,
-                  color: Colors.black,
+                  color: FB_TEXT,
                   fontStyle: FontStyle.italic,
                 ),
               ],
@@ -60,7 +62,7 @@ class Notification extends StatelessWidget {
           Icon(
             Icons.more_horiz,
             size: 22.sp,
-            color: Colors.black,
+            color: FB_DARK_PRIMARY,
           ),
         ],
       ),

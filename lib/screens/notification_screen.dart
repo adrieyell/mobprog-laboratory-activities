@@ -1,6 +1,7 @@
-import '../widgets/notifications.dart' as notif;
+import '../widgets/custom_info.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import '../constants.dart';
 
 class NotificationScreen extends StatefulWidget {
   const NotificationScreen({super.key});
@@ -108,7 +109,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: Colors.white,
+      color: FB_BACKGROUND,
       width: ScreenUtil().screenWidth,
       child: ListView.separated(
         itemCount: notifications.length,
@@ -116,11 +117,11 @@ class _NotificationScreenState extends State<NotificationScreen> {
           return const Divider(
             height: 1,
             thickness: 0.5,
-            color: Colors.black26,
+            color: FB_SECONDARY,
           );
         },
         itemBuilder: (context, index) {
-          return notif.Notification(
+          return CustomInfo(
             name: notifications[index]['name']!,
             post: notifications[index]['post']!,
             description: notifications[index]['description']!,

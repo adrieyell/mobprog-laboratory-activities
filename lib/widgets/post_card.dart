@@ -1,9 +1,10 @@
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constants.dart';
 import 'custom_text.dart';
 
-class NewsFeedCard extends StatelessWidget {
+class PostCard extends StatelessWidget {
   final String userName;
   final String postContent;
   final String date;
@@ -13,7 +14,7 @@ class NewsFeedCard extends StatelessWidget {
   final String? imagePath;
   final String? profileImagePath;
 
-  const NewsFeedCard({
+  const PostCard({
     super.key,
     required this.userName,
     required this.postContent,
@@ -37,46 +38,46 @@ class NewsFeedCard extends StatelessWidget {
   }
 
   // Profile avatar widget
-  Widget buildAvatar() {
-    return CircleAvatar(
-      radius: ScreenUtil().setSp(20),
-      backgroundColor: fbLightPrimary,
-      child: profileImagePath != null
-          ? ClipOval(
-              child: Image.asset(
-                profileImagePath!,
-                width: ScreenUtil().setSp(40),
-                height: ScreenUtil().setSp(40),
-                fit: BoxFit.cover,
-                errorBuilder: (context, error, stackTrace) {
-                  return Text(
-                    getInitials(userName),
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontWeight: FontWeight.bold,
-                      fontSize: ScreenUtil().setSp(13),
-                    ),
-                  );
-                },
-              ),
-            )
-          : Text(
-              getInitials(userName),
-              style: TextStyle(
-                color: Colors.white,
-                fontWeight: FontWeight.bold,
-                fontSize: ScreenUtil().setSp(13),
-              ),
+Widget buildAvatar() {
+  return CircleAvatar(
+    radius: ScreenUtil().setSp(20),
+    backgroundColor: FB_LIGHT_PRIMARY,
+    child: profileImagePath != null
+        ? ClipOval(
+            child: Image.asset(
+              profileImagePath!,
+              width: ScreenUtil().setSp(40),
+              height: ScreenUtil().setSp(40),
+              fit: BoxFit.cover,
+              errorBuilder: (context, error, stackTrace) {
+                return Text(
+                  getInitials(userName),
+                  style: TextStyle(
+                    color: FB_TEXT,
+                    fontWeight: FontWeight.bold,
+                    fontSize: ScreenUtil().setSp(13),
+                  ),
+                );
+              },
             ),
-    );
-  }
+          )
+        : Text(
+            getInitials(userName),
+            style: TextStyle(
+              color: FB_TEXT,
+              fontWeight: FontWeight.bold,
+              fontSize: ScreenUtil().setSp(13),
+            ),
+          ),
+  );
+}
 
   // Image placeholder widget
   Widget buildImagePlaceholder() {
     return Container(
       width: double.infinity,
       height: ScreenUtil().setHeight(200),
-      color: Colors.grey[200],
+      color: FB_LIGHT_PRIMARY,
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
@@ -129,6 +130,7 @@ class NewsFeedCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            // USER PROFILE
             Row(
               children: [
                 buildAvatar(),
@@ -139,7 +141,7 @@ class NewsFeedCard extends StatelessWidget {
                     CustomText(
                       text: userName,
                       fontSize: ScreenUtil().setSp(15),
-                      color: Colors.black,
+                      color: FB_TEXT,
                       fontWeight: FontWeight.bold,
                     ),
                     Row(
@@ -170,7 +172,7 @@ class NewsFeedCard extends StatelessWidget {
             CustomText(
               text: postContent,
               fontSize: ScreenUtil().setSp(12),
-              color: Colors.black,
+              color: FB_TEXT,
             ),
 
             SizedBox(height: ScreenUtil().setHeight(10)),
@@ -180,11 +182,12 @@ class NewsFeedCard extends StatelessWidget {
 
             SizedBox(height: ScreenUtil().setHeight(10)),
 
+            // LIKE AND COMMENT COUNTS
             Row(
               children: [
                 Icon(
                   Icons.thumb_up,
-                  color: fbPrimary,
+                  color: FB_PRIMARY,
                   size: ScreenUtil().setSp(16),
                 ),
                 SizedBox(width: ScreenUtil().setWidth(5)),
@@ -212,39 +215,39 @@ class NewsFeedCard extends StatelessWidget {
                   onPressed: () {},
                   icon: Icon(
                     Icons.thumb_up_outlined,
-                    color: fbDarkPrimary,
+                    color: FB_DARK_PRIMARY,
                     size: ScreenUtil().setSp(18),
                   ),
                   label: CustomText(
                     text: 'Like',
                     fontSize: ScreenUtil().setSp(12),
-                    color: fbDarkPrimary,
+                    color: FB_DARK_PRIMARY,
                   ),
                 ),
                 TextButton.icon(
                   onPressed: () {},
                   icon: Icon(
                     Icons.comment_outlined,
-                    color: fbDarkPrimary,
+                    color: FB_DARK_PRIMARY,
                     size: ScreenUtil().setSp(18),
                   ),
                   label: CustomText(
                     text: 'Comment',
                     fontSize: ScreenUtil().setSp(12),
-                    color: fbDarkPrimary,
+                    color: FB_DARK_PRIMARY,
                   ),
                 ),
                 TextButton.icon(
                   onPressed: () {},
                   icon: Icon(
                     Icons.share_outlined,
-                    color: fbDarkPrimary,
+                    color: FB_DARK_PRIMARY,
                     size: ScreenUtil().setSp(18),
                   ),
                   label: CustomText(
                     text: 'Share',
                     fontSize: ScreenUtil().setSp(12),
-                    color: fbDarkPrimary,
+                    color: FB_DARK_PRIMARY,
                   ),
                 ),
               ],
@@ -265,7 +268,7 @@ class NewsFeedCard extends StatelessWidget {
                     alignment: Alignment.centerLeft,
                     height: ScreenUtil().setHeight(35),
                     decoration: BoxDecoration(
-                      color: Colors.grey[200],
+                      color: FB_LIGHT_PRIMARY,
                       borderRadius: BorderRadius.circular(20.r),
                     ),
                     child: CustomText(
@@ -284,7 +287,7 @@ class NewsFeedCard extends StatelessWidget {
               text: 'View comments',
               fontSize: ScreenUtil().setSp(12),
               fontWeight: FontWeight.bold,
-              color: Colors.black,
+              color: FB_TEXT,
             ),
           ],
         ),

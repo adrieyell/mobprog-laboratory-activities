@@ -1,10 +1,10 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constants.dart';
+import '../screens/newsfeed_screen.dart';
+import '../screens/notification_screen.dart';
+import '../screens/profile_screen.dart';
 import '../widgets/custom_text.dart';
-import 'newsfeed_screen.dart';
-import 'notification_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -15,35 +15,28 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   int _selectedIndex = 0;
-
   final PageController _pageController = PageController();
-
-  @override
-  void dispose() {
-    _pageController.dispose();
-    super.dispose();
-  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        shadowColor: fbTextColorWhite,
+        shadowColor: FB_TEXT_COLOR_WHITE,
         elevation: 2,
+        backgroundColor: FB_SURFACE,
         title: CustomText(
-          text: _selectedIndex == 0 ? 'Adria' : 'Notifications',
+          text: 'Adrielle Agbayani',
           fontSize: ScreenUtil().setSp(25),
-          color: _selectedIndex == 0 ? fbPrimary : Colors.black,
-          fontFamily: _selectedIndex == 0 ? 'Klavika' : 'Frutiger',
-          fontWeight: FontWeight.w600,
+          color: FB_DARK_PRIMARY,
+          fontFamily: 'Klavika',
         ),
       ),
-
       body: PageView(
         controller: _pageController,
         children: const <Widget>[
           NewsFeedScreen(),
           NotificationScreen(),
+          ProfileScreen(),
         ],
         onPageChanged: (page) {
           setState(() {
@@ -51,10 +44,9 @@ class _HomeScreenState extends State<HomeScreen> {
           });
         },
       ),
-
       bottomNavigationBar: BottomNavigationBar(
-        showSelectedLabels: false,
-        showUnselectedLabels: false,
+        showSelectedLabels: false, //selected item
+        showUnselectedLabels: false, //unselected item
         onTap: _onTappedBar,
         items: const [
           BottomNavigationBarItem(
@@ -65,9 +57,14 @@ class _HomeScreenState extends State<HomeScreen> {
             icon: Icon(Icons.notifications),
             label: 'Notifications',
           ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.person),
+            label: 'Profile',
+          ),
         ],
-        selectedItemColor: fbPrimary,
-        unselectedItemColor: Colors.grey,
+        backgroundColor: FB_SURFACE,
+        selectedItemColor: FB_DARK_PRIMARY,
+        unselectedItemColor: FB_TEXT,
         currentIndex: _selectedIndex,
       ),
     );
@@ -77,7 +74,6 @@ class _HomeScreenState extends State<HomeScreen> {
     setState(() {
       _selectedIndex = value;
     });
-
     _pageController.jumpToPage(value);
   }
 }
